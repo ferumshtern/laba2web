@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти — Нікола Тесла</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Контактна сторінка</h1>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="contact.html">Контакти</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Форма реєстрації -->
+        <section class="form-section">
+            <h2>Форма реєстрації</h2>
+            <form>
+                <label>Ім'я: <input type="text" required></label>
+                <label>Прізвище: <input type="text" required></label>
+                <label>
+                    Стать:
+                    <input type="radio" name="gender"> Чоловіча
+                    <input type="radio" name="gender"> Жіноча
+                </label>
+                <label>Вік: <input type="number" min="1"></label>
+                <label>Дата народження: <input type="date"></label>
+                <label>
+                    Країна:
+                    <select>
+                        <option>Україна</option>
+                        <option>США</option>
+                        <option>Інше</option>
+                    </select>
+                </label>
+                <label>Email: <input type="email" required></label>
+                <label>Пароль: <input type="password" required></label>
+                <button type="submit">Зареєструватися</button>
+            </form>
+        </section>
+
+        <!-- Форма входу -->
+        <section class="form-section">
+            <h2>Форма входу</h2>
+            <form>
+                <label>Логін: <input type="text" required></label>
+                <label>Пароль: <input type="password" required></label>
+                <button type="submit">Увійти</button>
+            </form>
+            <!-- Кнопка для відкриття модального вікна -->
+            <button id="openModal" class="modal-btn">Відкрити модальну форму</button>
+        </section>
+
+        <!-- Форма зворотного зв'язку -->
+        <section class="form-section">
+            <h2>Зворотний зв'язок</h2>
+            <form>
+                <label>Ім'я: <input type="text"></label>
+                <label>Email: <input type="email"></label>
+                <label>Тема: <input type="text"></label>
+                <label>
+                    Повідомлення:
+                    <textarea rows="4"></textarea>
+                </label>
+                <button type="submit">Надіслати</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- МОДАЛЬНЕ ВІКНО -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h3>Підписка на оновлення</h3>
+            <form>
+                <label>Ваш Email: <input type="email" required></label>
+                <button type="submit">Підписатись</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Tesla Project</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('modal');
+        const openModal = document.getElementById('openModal');
+        const closeModal = document.getElementById('closeModal');
+
+        openModal.addEventListener('click', () => modal.style.display = 'block');
+        closeModal.addEventListener('click', () => modal.style.display = 'none');
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) modal.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
