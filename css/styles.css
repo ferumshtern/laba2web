@@ -13,6 +13,13 @@ body {
     padding: 0;
 }
 
+/* Адаптивні зображення */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
 /* Верхній блок (загальна інформація) */
 header {
     background: linear-gradient(135deg, #5f9cff, #2e7df7);
@@ -24,20 +31,20 @@ header {
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
-    header h1 {
-        font-size: 2.2rem;
-        margin-bottom: 15px;
-    }
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
 
-    header p {
-        max-width: 800px;
-        margin: 0 auto;
-        font-size: 1.1rem;
-    }
+header p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
 
-/* Меню */
+/* Меню – FLEXBOX #1 */
 nav {
-    display: flex;
+    display: flex;                 /* FLEXBOX #1 */
     justify-content: center;
     gap: 25px;
     background: #fff;
@@ -48,25 +55,23 @@ nav {
     z-index: 100;
 }
 
-    nav a {
-        text-decoration: none;
-        color: #2e7df7;
-        font-weight: 600;
-        transition: color 0.2s ease;
-    }
+nav a {
+    text-decoration: none;
+    color: #2e7df7;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
 
-        nav a:hover {
-            color: #0a47a9;
-        }
+nav a:hover {
+    color: #0a47a9;
+}
 
 /* Основна частина */
 main {
     padding: 40px 20px;
     max-width: 1100px;
     margin: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 60px;
+    
 }
 
 /* Універсальний контейнер форми */
@@ -76,59 +81,63 @@ main {
     padding: 40px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     transition: transform 0.2s ease;
+    margin-bottom: 40px;
 }
 
-    .form-section:hover {
-        transform: translateY(-3px);
-    }
+.form-section:hover {
+    transform: translateY(-3px);
+}
 
-    .form-section h2 {
-        color: #2e7df7;
-        margin-bottom: 25px;
-        font-size: 1.6rem;
-        border-left: 5px solid #2e7df7;
-        padding-left: 10px;
-    }
+.form-section h2 {
+    color: #2e7df7;
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+    border-left: 5px solid #2e7df7;
+    padding-left: 10px;
+}
 
-/* Стилізація полів */
+/* Стилізація полів – GRID #1 */
 form {
-    display: grid;
+    display: grid;                      /* GRID #1 */
     grid-template-columns: 1fr 1fr;
     gap: 20px 40px;
 }
 
-    form label {
-        font-weight: 600;
-        margin-bottom: 5px;
-        display: block;
-        color: #333;
-    }
+form label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+    color: #333;
+}
 
-    form input,
-    form select,
-    form textarea {
-        width: 100%;
-        padding: 12px 14px;
-        border: 1px solid #d0d7e2;
-        border-radius: 10px;
-        background: #f9fbff;
-        font-size: 0.95rem;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d0d7e2;
+    border-radius: 10px;
+    background: #f9fbff;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
 
-        form input:focus,
-        form select:focus,
-        form textarea:focus {
-            border-color: #2e7df7;
-            box-shadow: 0 0 5px rgba(46, 125, 247, 0.3);
-            outline: none;
-        }
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #2e7df7;
+    box-shadow: 0 0 5px rgba(46, 125, 247, 0.3);
+    outline: none;
+}
 
-/* Гендер, чекбокси тощо */
 .gender {
-    display: flex;
-    gap: 15px;
-    align-items: center;
+    margin-top: 5px;
+}
+
+.gender label {
+    display: inline-block;
+    margin-right: 15px;
+    margin-bottom: 5px;
 }
 
 /* Кнопки */
@@ -144,13 +153,13 @@ button {
     transition: background 0.2s ease, transform 0.1s ease;
 }
 
-    button:hover {
-        background: linear-gradient(135deg, #0055d4, #003fa3);
-    }
+button:hover {
+    background: linear-gradient(135deg, #0055d4, #003fa3);
+}
 
-    button:active {
-        transform: scale(0.97);
-    }
+button:active {
+    transform: scale(0.97);
+}
 
 /* Кнопка для модального вікна */
 .modal-btn {
@@ -158,9 +167,9 @@ button {
     background: linear-gradient(135deg, #ff6b6b, #ee5a52);
 }
 
-    .modal-btn:hover {
-        background: linear-gradient(135deg, #ee5a52, #dc3545);
-    }
+.modal-btn:hover {
+    background: linear-gradient(135deg, #ee5a52, #dc3545);
+}
 
 /* Форма входу */
 .form-login {
@@ -170,7 +179,7 @@ button {
 
 /* Форма зворотного зв'язку */
 .form-feedback form {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; /* все ще той самий GRID #1 */
 }
 
 .form-feedback textarea {
@@ -213,34 +222,33 @@ button {
     transition: color 0.2s ease;
 }
 
-    .close:hover {
-        color: #000;
-    }
+.close:hover {
+    color: #000;
+}
 
-/* Посилання на соцмережі */
+
 .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
+    text-align: center;
     margin-top: 25px;
 }
 
-    .social-links a {
-        width: 40px;
-        height: 40px;
-        background: #2e7df7;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        font-size: 18px;
-        transition: background 0.2s ease;
-    }
+.social-links a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: #2e7df7;
+    border-radius: 50%;
+    line-height: 40px;
+    text-align: center;
+    color: #fff;
+    font-size: 18px;
+    margin: 0 8px;
+    transition: background 0.2s ease;
+}
 
-        .social-links a:hover {
-            background: #0047ad;
-        }
+.social-links a:hover {
+    background: #0047ad;
+}
 
 /* Підвал */
 footer {
@@ -250,22 +258,22 @@ footer {
     font-size: 0.9rem;
 }
 
-/* Обтікаюча текстом картинка */
+/* Обтікаюча текстом картинка – FLEXBOX #2 */
 .text-wrap {
-    display: flex;
+    display: flex;                 /* FLEXBOX #2 */
     align-items: flex-start;
     gap: 20px;
     margin-top: 100px;
 }
 
-    .text-wrap img.float-left {
-        float: left;
-        width: 200px;
-        margin-right: 20px;
-        margin-bottom: 10px;
-        border-radius: 10px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
+.text-wrap img.float-left {
+    float: left;
+    width: 200px;
+    margin-right: 20px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
 
 /* Картинка, яка не обтікає текст */
 .text-no-wrap {
@@ -273,13 +281,13 @@ footer {
     text-align: center;
 }
 
-    .text-no-wrap img {
-        width: 400px;
-        border-radius: 15px;
-        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
-        display: block;
-        margin: 0 auto 20px;
-    }
+.text-no-wrap img {
+    width: 400px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    display: block;
+    margin: 0 auto 20px;
+}
 
 /* Галерея з накладеними зображеннями */
 .gallery {
@@ -329,4 +337,111 @@ footer {
     top: 40px;
     left: 80px;
     z-index: 3;
+}
+
+/* MEDIA АДАПТИВНІСТЬ */
+
+/* 1) Планшети і менші ноутбуки */
+@media (max-width: 1024px) {
+    header {
+        padding: 40px 15px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    main {
+        padding: 30px 15px;
+    }
+
+    .form-section {
+        padding: 30px;
+    }
+}
+
+/* 2) Телефони / вузькі екрани */
+@media (max-width: 768px) {
+    /* Меню – той самий FLEXBOX #1 */
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    /* Форми – той самий GRID #1 */
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        grid-column: span 1;
+        width: 100%;
+    }
+
+    /* Текст + картинка – той самий FLEXBOX #2, але вертикально */
+    .text-wrap {
+        flex-direction: column;
+        margin-top: 40px;
+    }
+
+    .text-wrap img.float-left {
+        float: none;
+        margin: 0 auto 15px;
+        width: 70%;
+    }
+
+    .text-no-wrap img {
+        width: 80%;
+    }
+
+    .gallery {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .image-stack {
+        height: 260px;
+    }
+
+    .image-stack img {
+        width: 200px;
+    }
+}
+
+/* 3) Дуже маленькі екрани (320–480px) */
+@media (max-width: 480px) {
+    header {
+        padding: 30px 10px;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    main {
+        padding: 20px 10px;
+    }
+
+    .form-section {
+        padding: 20px;
+    }
+
+    .form-section h2 {
+        font-size: 1.3rem;
+    }
+
+    .text-no-wrap img {
+        width: 100%;
+    }
+
+    .image-stack {
+        height: 220px;
+    }
+
+    .image-stack img {
+        width: 170px;
+    }
 }
